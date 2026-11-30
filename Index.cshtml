@@ -1,0 +1,19 @@
+@model IReadOnlyList<ClinicaVida.Web.Models.Especialidade>
+@{
+    ViewData["Title"] = "Especialidades";
+    var quantidades = ViewBag.QuantidadePorEspecialidade as Dictionary<int, int> ?? [];
+}
+<h1>Especialidades</h1>
+<table>
+    <thead><tr><th>Especialidade</th><th>Quantidade de médicos</th></tr></thead>
+    <tbody>
+    @foreach (var especialidade in Model)
+    {
+        <tr>
+            <td>@especialidade.Nome</td>
+            <td>@(quantidades.TryGetValue(especialidade.Id, out var quantidade) ? quantidade : 0)</td>
+        </tr>
+    }
+    </tbody>
+</table>
+<a asp-controller="Medicos" asp-action="Index">Ver médicos</a>
